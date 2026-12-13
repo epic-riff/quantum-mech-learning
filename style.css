@@ -151,3 +151,25 @@ dialog::backdrop{background:#11093688}
 .formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:safe center;gap:20px}
 .formula .katex-display{min-width:auto}
 @media(max-width:720px){.formula{font-size:.95em;padding:16px 8px}}
+.walk{border-top:1px solid var(--line);margin:30px 0 0;padding-top:30px}
+.walk h2{margin:9px 0 18px}
+.walk .ref{margin:26px 0 6px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.controls button{margin:0}
+.controls .text{margin-left:auto;padding:10px 5px}
+.hint{margin-top:18px;padding:12px 16px;background:var(--pale);border-radius:10px;font-size:15px}
+.success,.result.success summary{color:var(--green)}
+.result{margin-bottom:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.result summary{padding:13px 16px;justify-content:flex-start;font-size:15px;font-weight:600}
+.result summary span{margin-left:auto}
+.result summary svg:last-child{margin-left:auto}
+.result>p,.result .solution{margin:8px 16px 14px;color:var(--ink);font-size:16px;overflow-x:auto}
+.solution p{margin-top:8px}
+form progress{accent-color:var(--primary)}
+@media(max-width:540px){
+ .controls .btn{width:100%}
+ .paper .controls button{font-size:14px}
+ .result summary{font-size:13px;padding:12px 10px;gap:6px}
+ .walk h2{font-size:22px}
+ .paper .formula .katex-display{flex:none}
+}

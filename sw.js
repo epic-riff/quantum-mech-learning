@@ -1,4 +1,4 @@
-const version='eigen-v1'
+const version='eigen-v2'
 const files=[
   "./",
   "icon180.png",
@@ -8,6 +8,8 @@ const files=[
   "courses.txt",
   "surface.js",
   "app.js",
+  "practice.js",
+  "workbook.js",
   "units.js",
   "icon192.png",
   "sw.js",
