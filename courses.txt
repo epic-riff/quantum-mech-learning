@@ -1,0 +1,471 @@
+@Linear Algebra|18.06SC|Fall 2011|18-06sc-linear-algebra-fall-2011|Gilbert Strang|Explore vectors, matrices, and the geometry behind linear systems.
+#Systems of equations and vector spaces
+The geometry of linear equations|Sessions 1.1–1.2
+Read a system in two ways. Each row of $Ax=b$ draws a line in two dimensions or a plane in three. A solution lies on every one of them. The column picture asks which multiples of the columns add up to the target vector $b$.
+A=\begin{bmatrix}2&1\\1&3\end{bmatrix},\quad Ax=x_1\binom21+x_2\binom13
+Two nonparallel columns span the plane. Parallel columns reach only a line, so a target off that line is impossible and a target on it has infinitely many representations. A nonzero combination giving zero lets us change the weights without changing the target.
+Find the weights|For $b=(5,5)^T$, subtract half the first equation from the second. This cancels $x_1$ and leaves $\frac52 x_2=\frac52$. Thus $x_2=1$ and $x_1=2$. Check by adding two copies of the first column to one of the second.
+For $u=(1,2,3), v=(4,5,6), w=(7,8,9)$, solve $u+cv+w=0$ for $c$.|-2|The first and last columns sum to twice the middle one. The three vectors span a plane.
+The columns are $(2,1)$ and $(-1,3)$. What first weight produces $(1,11)$?|2|From $2x-y=1$ substitute $y=2x-1$ into $x+3y=11$.
+For which $k$ do $x+2y=3$ and $3x+ky=8$ have no intersection?|6|Subtract three times the first row. At $k=6$ the result is $0=-1$.
+A $3\times2$ matrix times a $2\times3$ matrix has which necessary property?~Singular~Invertible~Symmetric~Rank three|0|Every column of the product lies in the span of just two vectors in three dimensions.
+For $a=(1,0,2), b=(0,1,-1)$, which $t$ puts $(3,t,4)$ in their span?|2|The first two entries force weights $3,t$. The last requires $6-t=4$.
+The three columns $(1,2,3),(4,5,6),(7,8,9)$ must combine to $(3,3,3)$. Among all valid weights, find the smallest possible sum of their squares.|0.5|Subtracting successive components forces the weights to sum to zero. Writing the last weight as $t$ gives $(t-1,1-2t,t)$. Their squared sum is $6(t-1/2)^2+1/2$. The shortest combination uses weights $(-1/2,0,1/2)$.
+
+Elimination, inverses and LU|Sessions 1.2–1.5
+Elimination replaces a row by itself minus a multiple of a pivot row. Store the multipliers below the diagonal in a unit lower triangular matrix $L$. The resulting triangular system has the same solutions if you transform the right side too.
+PA=LU,\qquad Ly=Pb,\qquad Ux=y
+The permutation $P$ records row swaps when a pivot must move. Solve forward for $y$, then backward for $x$. Reuse the factors for every new right side. Solving against each column of the identity gives the inverse of a nonsingular square matrix.
+Recover a factor|For rows $(2,3)$ and $(6,11)$ the multiplier is $3$. Subtraction leaves $(0,2)$. Multiplying the upper triangular result on the left by $L=\begin{pmatrix}1&0\\3&1\end{pmatrix}$ restores the second row.
+For rows $(3,2,1),(6,5,4),(3,5,8)$ find the final pivot without swaps.|1|After the first pivot the lower right block has rows $(1,2),(3,7)$. Subtract three times the first.
+Find entry $(2,1)$ of the inverse of $\begin{pmatrix}2&3\\4&7\end{pmatrix}$.|-2|Solve against $(1,0)^T$. Subtract twice row one from row two.
+If $EA=U$ with $E=E_2E_1$, what is $L$ without swaps?~$E_1^{-1}E_2^{-1}$~$E_2^{-1}E_1^{-1}$~$E_2E_1$|0|Undo the last operation first, so its inverse acts on the right of the other inverse.
+For $L=\begin{pmatrix}1&0\\-2&1\end{pmatrix}$ and $U=\begin{pmatrix}1&4\\0&3\end{pmatrix}$ solve $LUx=(1,4)^T$. Find $x_1$.|-7|Forward substitution gives $(1,6)$. Then $x_2=2$ and $x_1=1-8$.
+For which $a$ does elimination on rows $(1,2,3),(2,4,a),(0,1,1)$ fail to give full rank even with swaps?|6|The second row reduces to $(0,0,a-6)$ and the third supplies the second pivot.
+An $8\times8$ tridiagonal matrix has 2 down the diagonal and $-1$ on both adjacent diagonals. Find the bottom-right entry of its inverse without forming the full inverse.|8/9|Solve against the last coordinate vector. The first seven equations say consecutive differences are constant starting from $x_0=0$. Thus $x_j=cj$. The last equation is $-7c+16c=1$, giving $x_8=8/9$.
+
+Subspaces, rank and networks|Sessions 1.6–1.13
+A subspace contains zero and is closed under linear combinations. Choose pivot columns from the original matrix for a basis of its column space. To build a nullspace basis, row reduce and turn on one free variable at a time.
+\dim C(A)=\dim C(A^T)=r,\quad \dim N(A)=n-r,\quad \dim N(A^T)=m-r
+For $m$ rows and $n$ columns, consistency requires $b$ perpendicular to every vector in the left nullspace. Add any null vector to one particular solution to get another. In an oriented incidence matrix each edge row takes a difference of node values, so null vectors are constant on connected components.
+Describe a solution line|The reduced equations $x+2z=4,\ y-z=1$ give $(x,y,z)=(4,1,0)+t(-2,1,1)$. Only the direction, not the whole translated line, belongs to the nullspace.
+A $7\times10$ matrix has left nullity 3. Find its nullity.|6|Rank is $7-3=4$, leaving six free columns.
+A graph has 9 vertices, 12 edges and 2 components. Find the left nullity of its edge-by-vertex incidence matrix.|5|Rank is $9-2=7$. The cycle space has dimension $12-7$.
+Rows obey $r_3=2r_1-r_2$ with the first two independent. Which $b_3$ works for $b=(4,-2,b_3)$?|10|The identical relation must hold for the right sides.
+If $A=uv^T$ with nonzero real vectors, which space equals $N(A)$?~$v^\perp$~$u^\perp$ always~$\operatorname{span}(v)$|0|The output is $u$ scaled by the inner product with $v$.
+What is the dimension of the space of symmetric $4\times4$ matrices of trace zero?|9|There are ten independent entries before the single trace constraint.
+A connected graph on eight nodes has 13 edges. Let $B$ be its edge-by-node incidence matrix. Find the dimension of all real $13\times13$ matrices $X$ satisfying $XB=0$ and $B^TX=0$.|36|Connectivity gives rank seven, so $N(B^T)$ has dimension six. Every column and every transposed row of $X$ must lie there. For an orthonormal basis matrix $Q$ of that space, $X=QCQ^T$ for an arbitrary six-by-six matrix $C$.
+
+#Orthogonality, determinants and eigenvalues
+Projection and least squares|Sessions 2.1–2.4
+For inconsistent equations, choose the reachable point closest to $b$. Any component of the error along a column would allow a shorter distance. Hence $A^T(b-A\hat x)=0$. For independent columns this gives a unique fit.
+A^TA\hat x=A^Tb,\qquad P=A(A^TA)^{-1}A^T
+Projection fixes the column space and kills its perpendicular complement, so $P^2=P=P^T$. Gram–Schmidt removes earlier projections from each new column and normalizes the remainder. With $A=QR$ and orthonormal columns in $Q$, the same projection is $QQ^T$.
+Fit a constant|Project $(1,2,6)$ onto the all-ones column. Its dot product with the data is 9 and its squared length is 3. The fitted constant is 3. The residual $(-2,-1,3)$ sums to zero as required.
+Fit $y=c+dt$ to $(0,1),(1,2),(2,6)$ by least squares. Find $d$.|2.5|Center time at 1 and divide $-1+6$ by $1+1$.
+Project $(2,0,1)$ onto $x+y+z=0$. Find the squared residual length.|3|The discarded vector along the normal is $(1,1,1)$.
+For columns $(1,1,0),(1,0,1)$ find $R_{22}^2$ in QR.|1.5|Subtract the squared projection $1/2$ from the second squared length 2.
+If $P,Q$ are orthogonal projections, when is $PQ$ itself an orthogonal projection?~Exactly when they commute~Only when $PQ=0$~Always|0|Symmetry forces $QP=PQ$, which also gives idempotence.
+A rank-four orthogonal projection in seven dimensions acts on a standard orthonormal basis. Sum the squared lengths of the seven projected vectors.|4|For an orthogonal projection the sum is $\operatorname{tr}(P^TP)=\operatorname{tr}P=4$.
+Fit a line with intercept to data at $t=-2,-1,0,1,2$. How far does the fitted value at $t=1$ move if only the last observation increases by 10?|4|The constant column and time column are orthogonal. Project the data change onto each. The intercept increases by $10/5=2$ and the slope by $20/10=2$. At time one these contributions add.
+
+Determinants and volume|Sessions 2.5–2.7
+The determinant measures signed volume scaling. It is linear in one row at a time, vanishes for repeated rows and equals one on the identity. Row additions preserve it, swaps reverse its sign and a triangular matrix contributes its diagonal product.
+C_{ij}=(-1)^{i+j}\det A_{\hat i\hat j},\quad (A^{-1})_{ij}=\frac{C_{ji}}{\det A}
+Delete row $i$ and column $j$ to form the minor. Expanding along a sparse row saves work. For Cramer’s rule replace column $j$ by $b$ and divide that determinant by the original. All terms except the one multiplying column $j$ have a repeated column.
+A triangular region|The edges $(2,1),(1,4)$ enclose a parallelogram of area $|8-1|=7$. A triangle with those edges and a shared vertex occupies half the area.
+If $\det A=-3$ in dimension four, find $\det(-2A^TA^{-1})$.|16|The determinants of the transpose and inverse cancel. Scaling all four rows gives 16.
+A $3\times3$ matrix has diagonal 2 and all other entries 1. Find its determinant.|4|Subtract the first row from both others, then expand or use eigenvalues $4,1,1$.
+Find entry $(1,3)$ of the inverse of the upper triangular matrix with rows $(1,2,0),(0,1,3),(0,0,1)$.|6|Cofactor $C_{31}$ is $2\cdot3$ and the determinant is one.
+What is the volume of the tetrahedron with vertices $0,(2,0,0),(1,3,0),(1,1,5)$?|5|Divide the triangular determinant 30 by $3!$.
+For invertible $A$, which gives $\det(A+uv^T)/\det A$?~$1+v^TA^{-1}u$~$v^TAu$~$1+u^TAv$|0|Factor out $A$. The rank-one update to identity fixes the kernel of $v^T$ and adds $v^TA^{-1}u$ to the trace.
+An $8\times8$ matrix has 3 on the diagonal and 1 on both immediately adjacent diagonals. All other entries are zero. Find its determinant.|2584|Expansion along the first row gives $D_n=3D_{n-1}-D_{n-2}$. Starting with $D_0=1,D_1=3$, the next values are 8, 21, 55, 144, 377, 987 and 2584.
+
+Eigenvalues and evolving systems|Sessions 2.8–2.11
+An eigenvector retains its direction up to a scalar. Solve $\det(A-\lambda I)=0$ for possible scalars, then solve the homogeneous system for each eigenspace. A basis of eigenvectors turns repeated multiplication into scalar powers.
+A=S\Lambda S^{-1},\quad A^k=S\Lambda^kS^{-1},\quad x(t)=Se^{t\Lambda}S^{-1}x(0)
+For $x'=Ax$, decay needs negative real parts. For discrete steps, decay needs magnitudes below one. A column-stochastic matrix preserves the sum of entries. Its stationary probability vector solves $Ap=p$ with sum one.
+Track two modes|For rows $(2,1),(1,2)$, the sum and difference directions have eigenvalues 3 and 1. Write $(1,0)$ as half of each. After $k$ steps the first component is $(3^k+1)/2$.
+A transition matrix has rows $(0.8,0.3),(0.2,0.7)$. Find the first stationary probability.|0.6|Balance $0.2p=0.3(1-p)$.
+For $A$ with rows $(2,1),(1,2)$ find $(A^5)_{12}$.|121|The difference mode contributes negatively, giving $(3^5-1)/2$.
+For $x'=Ax$ with eigenvalues $-1,0,-3$ and independent eigenvectors, what is the limit operator?~Projection onto the zero eigenspace along the decaying modes~Zero~Identity|0|Only the factor $e^{0t}$ survives.
+A $3\times3$ matrix has eigenvalues $2,-1,4$. Find $\det(A^2+I)$.|170|Multiply $5,2,17$.
+For $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ find $(e^{3A})_{12}/e^3$.|6|The off-diagonal part squares to zero, so only its linear term survives.
+A Markov matrix has columns $(1/2,1/2,0),(1/4,1/2,1/4),(0,1/2,1/2)$. Starting at node one, find the probability of being there after six steps.|33/128|After one step the center has probability $1/2$ forever. The difference between the two outer probabilities halves each step. At step six their sum is $1/2$ and difference $1/64$. Take half the sum of these quantities.
+
+#Positive definiteness and applications
+Symmetry and quadratic forms|Sessions 3.1–3.3
+A real symmetric matrix has perpendicular eigenspaces for different eigenvalues. Choose an orthonormal eigenbasis and rotate coordinates to remove cross terms. Positive eigenvalues then make every nonzero direction curve upward.
+A=Q\Lambda Q^T,\quad x^TAx=\sum_i\lambda_i (q_i^Tx)^2
+For positive definite $A$, the gradient of $\frac12 x^TAx-b^Tx$ vanishes at the unique minimum $Ax=b$. Test positivity with leading principal minors. In complex space replace transpose by conjugate transpose. Fourier columns are orthogonal because distinct frequencies sum around a circle.
+Complete the square|Write $2x^2+4xy+5y^2=2(x+y)^2+3y^2$. Both coefficients are positive. The second coefficient is also the second elimination pivot.
+Find the smallest integer $a$ for which $\begin{pmatrix}3&5\\5&a\end{pmatrix}$ is positive definite.|9|Require $3a>25$.
+Minimize $x^2+xy+y^2-3x$. Give the minimum value.|-3|Solving $2x+y=3,x+2y=0$ gives $(2,-1)$.
+For symmetric $A$ with eigenvalues $-2,3,5$, maximize $x^TAx$ subject to $x^Tx=4$.|20|Put all squared length in the top eigenvector.
+Which complex matrix always has nonnegative real eigenvalues?~$B^*B$~$B^TB$~$iB^*B$|0|The quadratic form is the squared norm of $Bx$.
+For the unnormalized 8-point Fourier matrix $F$, find $\|Fx\|^2$ when $\|x\|=3$.|72|Orthogonality gives $F^*F=8I$.
+Minimize $x^2+2y^2+3z^2$ subject to $x+y+z=6$. Give the exact minimum as a fraction.|216/11|The gradient at the constrained minimum is parallel to $(1,1,1)$. Hence $x=2y=3z$ and $x=36/11$. Substitution gives $6x$. Positive definiteness ensures this is the global minimum.
+
+Change of basis and Jordan form|Sessions 3.4, 3.6–3.7
+A linear map preserves sums and scaling. Put the images of basis vectors into columns, expressed in the output basis. If $S$ contains the new basis in old coordinates, first convert inputs using $S$, apply the map and convert back.
+B=S^{-1}AS,\qquad J=\lambda I+N,\quad J^k=\sum_{j=0}^{k}\binom{k}{j}\lambda^{k-j}N^j
+Similar matrices share eigenvalues, determinant and trace. A missing eigenvector prevents diagonalization. A Jordan chain replaces it with a vector mapped by $A-\lambda I$ to the previous one. The nilpotent part eventually vanishes, truncating the sum.
+Represent differentiation|On polynomials of degree at most two use $1,t,t^2/2$. Their derivatives are $0,1,t$. The matrix has ones just above the diagonal, and three differentiations kill every input.
+For $A=\operatorname{diag}(2,5)$ and new basis $(1,1),(1,-1)$ find $B_{21}$.|-1.5|Write $(2,5)=3.5(1,1)-1.5(1,-1)$.
+For the size-three Jordan block with eigenvalue 2 and superdiagonal ones, find $(J^5)_{13}$.|80|The quadratic nilpotent term gives $\binom52 2^3$.
+A nilpotent $6\times6$ matrix has nullity 2 and nilpotency index 4. Which block sizes occur?~4 and 2~3 and 3~4, 1 and 1|0|Nullity counts blocks and the index gives the largest.
+Find the rank of the squared derivative on polynomials of degree at most 5.|4|All polynomials through degree three occur in the image.
+A reflection exchanges the basis vectors $(1,2),(1,-2)$. Find its trace.|0|In this basis both diagonal entries vanish. Trace is basis invariant.
+For a nilpotent operator on 12 dimensions, the nullities of its first four powers are 5, 9, 11 and 12. Find the dimension of the space of matrices commuting with it, given that a pair of Jordan blocks of sizes $a,b$ contributes $\min(a,b)$ independent entries.|46|Successive increases 5, 4, 2, 1 count blocks of size at least each threshold. Count ordered pairs reaching each threshold to sum the minima. This gives $25+16+4+1=46$.
+
+Singular values and pseudoinverses|Sessions 3.5, 3.7–3.8
+Even a rectangular map has perpendicular input directions whose images are perpendicular. Diagonalize $A^TA$ to find the right singular vectors $v_i$. Positive eigenvalues are squared stretch factors. Normalize the corresponding outputs to get $u_i$.
+A=\sum_{i=1}^r\sigma_i u_i v_i^T,\quad A^+=\sum_{i=1}^r\sigma_i^{-1}v_i u_i^T
+Keeping only the largest stretches gives the best low-rank approximation in Frobenius norm. The squared error is the sum of discarded squares. The pseudoinverse undoes retained nonzero stretches and sets nullspace components to zero, selecting the shortest least-squares solution.
+Solve an underdetermined system|For $A=(3\ 4)$, the only stretch is 5. Its pseudoinverse is $(3,4)^T/25$. For target 10 the shortest solution is $(1.2,1.6)$, perpendicular to the null direction $(4,-3)$.
+For $A=uv^T$ with lengths 3 and 7 find the largest singular value.|21|The unit vector parallel to $v$ maps to $7u$.
+Singular values are $9,5,4,2$. Find the squared Frobenius error of the best rank-two approximation.|20|Discard the two smallest and sum their squares.
+For $A$ with identical rows $(1,2)$ and target $(2,8)$ find the first component of $A^+b$.|1|Fit both outputs to their mean 5. The shortest input is $(1,2)$.
+For rank $r$ in an $m\times n$ matrix, what is $A^+A$?~Projection onto row space~Projection onto left nullspace~Always $I_n$|0|Multiplication leaves a sum of outer products of the active right singular vectors.
+A full column rank matrix has extreme singular values 12 and 2. Find the spectral condition number of $A^TA$.|36|The normal equations square the stretch ratio.
+Let $A$ have rows $(1,1,0),(0,1,1),(1,2,1)$. Find the squared norm of the minimum-norm least-squares solution for $b=(1,1,5)^T$.|8/3|The reachable vectors are $(s,t,s+t)$. Symmetry gives $s=t$ and minimizing $2(s-1)^2+(2s-5)^2$ gives $s=2$. Inputs are $(2-y,y,2-y)$. Their squared norm is minimized at $y=4/3$, giving $8/3$.
+
+@Quantum Mechanics I|8.04|Spring 2016|8-04-quantum-physics-i-spring-2016|Barton Zwiebach|Follow light and matter from interference to the hydrogen atom.
+#Waves and probability
+Photons and interference|Lectures 1–3
+For indistinguishable alternatives, add complex amplitudes before squaring. A balanced interferometer splits the incident amplitude evenly. In a convenient phase convention the second splitter takes the sum and difference of the two arms.
+P_\pm=\left|\frac{1\pm e^{i\phi}}2\right|^2=\frac{1\pm\cos\phi}{2}
+A record of the path can destroy interference. Orthogonal records make the cross term zero even if nobody reads the record. Photons arrive individually, each carrying energy $hf$ and momentum $h/\lambda$. In photoemission the maximum kinetic energy is $hf-W$ above work function $W$.
+Insert a delay|A path increase of $\lambda/3$ shifts the phase by $2\pi/3$. The cosine is $-1/2$, so only one quarter of incident photons reach the sum port.
+A balanced interferometer has extra path $5\lambda/8$. Find the sum-port probability to four decimals.|0.1464|Use $\cos(5\pi/4)=-1/\sqrt2$.
+One arm absorbs all incident light there. What fraction of the original photons reaches the difference port?|0.25|Half survive the first split and half of those exit each port.
+The normalized path records have real overlap 0.6. Find the maximum sum-port probability.|0.8|The cross term is multiplied by the overlap, giving $(1+0.6)/2$.
+Doubling photon frequency raises the stopping voltage from 2 to 7 volts. Find the work function in eV.|3|The extra photon energy is 5 eV. Subtract the original kinetic energy.
+Which incident arm amplitudes give zero difference-port probability?~Equal magnitudes and equal phases~Equal magnitudes and opposite phases~Any pair in quadrature|0|The difference amplitude vanishes only if the two complex numbers coincide.
+A balanced interferometer has an attenuator in one arm with real amplitude transmission $1/2$. The environment records of the two surviving paths have overlap $i/2$. Vary the phase. What maximum fraction of the surviving photons reaches the sum port?|0.7|The two surviving amplitudes have ratio $1:1/2$. The phase can cancel the overlap phase. Divide the maximum intensity $[1+1/4+2(1/2)(1/2)]/4$ by the survival probability $(1+1/4)/2$.
+
+Matter waves and probability current|Lectures 3–6
+A free matter wave has phase $kx-\omega t$, momentum $\hbar k$ and energy $\hbar\omega$. Replacing energy and momentum by derivatives yields the wave equation. A real potential changes the phase locally while preserving total probability.
+i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\partial_x^2\psi+V\psi
+Normalize by requiring $\int |\psi|^2 dx=1$. Subtract the conjugate evolution equation after multiplying by the opposite wavefunction. This gives $\partial_t|\psi|^2=-\partial_x j$ with $j=(\hbar/m)\operatorname{Im}(\psi^*\partial_x\psi)$. Probability rises when more flows in than out.
+Standing wave|For $Ae^{ikx}+Be^{-ikx}$ the cross terms in the current cancel. The net flow is $\hbar k(|A|^2-|B|^2)/m$. Equal intensities allow a spatially varying density with zero flow.
+Normalize $\psi=Ae^{-3|x|}$ on the real line. Find $|A|^2$.|3|Integrating both halves gives $2|A|^2/6=1$.
+For $\psi=(2+i)e^{3ix}-2e^{-3ix}$ with $\hbar=m=1$, find the current.|3|Opposite momenta contribute $3(5-4)$.
+The current is $j(x,t)=xt$ in an interval from 1 to 3. Find the probability change there between $t=0$ and $0.5$.|-0.25|Integrate $t-3t$ over the stated time.
+A particle accelerated from rest through a fixed voltage has its mass quadrupled at fixed charge in a second experiment. Find the new wavelength divided by the old.|0.5|Fixed kinetic energy gives momentum proportional to the square root of mass.
+Multiply a real packet $f(x)$ by $e^{iax^2}$. Which local velocity $j/|\psi|^2$ results away from nodes?~$2\hbar ax/m$~Zero~$\hbar ax^2/m$|0|Differentiate the phase. The derivative of the real envelope gives no imaginary part.
+On a ring of length $2\pi$, normalize $\psi=A(1+2e^{ix}+ie^{-2ix})$. For $\hbar=m=1$ find the spatial integral of the probability current.|1/3|Orthogonality sets $2\pi|A|^2=1/6$ and eliminates cross terms in the integral. Weight the momenta $0,1,-2$ by $1,4,1$ divided by six. A local current need not equal this integrated value.
+
+Wave packets and uncertainty|Lectures 7–9
+A localized packet combines Fourier waves. Its group velocity is $d\omega/dk$, while a single crest moves at $\omega/k$. For a free massive particle $\omega=\hbar k^2/(2m)$, so different components separate and the packet broadens.
+\langle A\rangle=\int\psi^*\hat A\psi\,dx,\quad (\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2
+Hermitian operators have real expectations. With $\hat p=-i\hbar\partial_x$ the commutator $[x,p]=i\hbar$ implies $\Delta x\Delta p\ge\hbar/2$. A Gaussian with linear phase saturates this at preparation. For free motion $x(t)=x(0)+pt/m$, so initial correlations also affect spreading.
+Let a Gaussian expand|For initial position width $s$ and zero covariance, the variance becomes $s^2+(\hbar t/2ms)^2$ at minimum initial uncertainty. At $t=2ms^2/\hbar$ the width grows by $\sqrt2$.
+For $\psi\propto e^{-2x^2+3ix}$ with $\hbar=1$ find the momentum variance.|2|Density is proportional to $e^{-4x^2}$, so position variance is $1/8$. Use saturation.
+A free packet has variances $9,4$ in position and momentum and symmetrized covariance $-3$. For mass 2 when is its width smallest?|1.5|Minimize $9-3t+t^2$.
+For dispersion $\omega=2k^3+k$ at $k=2$ find group velocity minus phase velocity.|16|The slope is 25 while the ratio is 9.
+For $V=3x^2-2x$ and $\langle x\rangle=2$, find $d\langle p\rangle/dt$.|-10|Ehrenfest’s equation gives the mean force $-6\langle x\rangle+2$.
+Which change preserves the momentum probability density for every packet?~Translate in position~Multiply by $e^{ik_0x}$ for nonzero $k_0$~Conjugate the wavefunction|0|Translation multiplies each Fourier coefficient by a phase.
+A normalized free packet is initially proportional to $e^{-(1+2i)x^2/4}$ with $m=\hbar=1$. Find the minimum position variance attained at positive time.|0.2|The initial density has variance 1. Differentiation gives $p\psi=(-1+i/2)x\psi$, so momentum variance is $5/4$ and the symmetrized covariance is $-1$. Minimize $1-2t+5t^2/4$ at $t=4/5$.
+
+#Stationary states
+Energy eigenstates and wells|Lectures 10–12
+Separate time from position for a static Hamiltonian. An eigenfunction $H\phi=E\phi$ acquires only $e^{-iEt/\hbar}$. Superpositions have relative phases that can move probability around even when energy probabilities stay fixed.
+\phi_n(x)=\sqrt{2/L}\sin(n\pi x/L),\quad E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}
+Infinite walls at 0 and $L$ require nodes at both ends, selecting positive integer $n$. On a ring, periodicity instead gives $k=2\pi n/L$ including zero and negative integers. Finite walls permit exponential tails. Match both value and derivative at ordinary finite steps.
+Time a recurrence|Mix levels 1 and 3 of the box. Their energy gap is $8E_1$. The relative phase returns after $2\pi\hbar/(8E_1)$ even though each term may carry a common new phase.
+In a box the state is $(3\phi_1+4i\phi_3)/5$. Find $\langle E\rangle/E_1$.|6.12|Weight levels 1 and 9 by $9/25,16/25$.
+At the middle of the box, find $L|\psi|^2$ for $(\phi_1+\phi_3)/\sqrt2$ at time zero.|0|The two sines have opposite signs.
+What is the probability in the first quarter of a box in level 2?|0.25|Integrate $2\sin^2(2\pi x/L)/L$ over a quarter length.
+A ring and box have equal length and mass. Find the first nonzero ring energy divided by the box ground energy.|4|The lowest nonzero ring wavenumber is twice the box wavenumber.
+For a symmetric finite well of half-width $a$, even interior wave $\cos kx$ and exterior decay rate $\kappa$, which equation holds?~$k\tan(ka)=\kappa$~$k\cot(ka)=\kappa$~$\tan(ka)=0$|0|Equate logarithmic derivatives at the right edge.
+A particle starts in the ground state of a box from 0 to $L$. The right wall suddenly moves to $2L$. Find the probability for the new ground level to four decimals.|0.3603|The old state is unchanged immediately and vanishes past $L$. Its overlap with the new ground state is $\sqrt2\int_0^1\sin(\pi s)\sin(\pi s/2)ds=4\sqrt2/(3\pi)$. Square to obtain $32/(9\pi^2)$.
+
+Delta potentials and bound states|Lectures 12–13
+Where $V>E$, the curvature $\psi''=2m(V-E)\psi/\hbar^2$ bends a positive wave away from the axis. Discard exponentially growing tails at infinity. For a point attraction $V=-g\delta(x)$ integrate across the spike. The wave stays continuous but its slope jumps.
+\psi'(0^+)-\psi'(0^-)=-\frac{2mg}{\hbar^2}\psi(0)
+For a single spike the decaying solution is proportional to $e^{-\kappa|x|}$. The jump fixes $\kappa=mg/\hbar^2$ and $E=-\hbar^2\kappa^2/(2m)$. Its lack of nodes identifies the ground state. For ordinary confining one-dimensional problems the next level adds one interior node.
+Two attractions|For equal spikes at $\pm a$, try a sum or difference of shifted exponentials. At the right spike only the local exponential contributes a slope jump. This gives $\kappa=(mg/\hbar^2)(1\pm e^{-2\kappa a})$, with plus for even parity.
+Take $\hbar=1,m=2,g=3$ for one attraction. Find the bound energy.|-9|Substitute in $-mg^2/(2\hbar^2)$.
+For decay rate 2 find the probability outside $|x|<0.5$ to four decimals.|0.1353|The normalized two-sided tail is $e^{-2\kappa a}=e^{-2}$.
+For two equal spikes with $mg/\hbar^2=2$, find the critical half-separation above which the odd bound state exists.|0.25|The slope of $2(1-e^{-2\kappa a})$ at zero must exceed one.
+An attractive central delta is added to a symmetric box. Which original states are unchanged?~Odd parity~Even parity~Only the ground state|0|Odd waves vanish at the spike, leaving their derivative continuous.
+The single-spike strength suddenly doubles. What is the probability of finding the new bound level immediately? Give four decimals.|0.8889|Overlap of normalized tails is $2\sqrt{\kappa(2\kappa)}/(3\kappa)$. Square to get $8/9$.
+In units $\hbar=m=1$, a particle starts bound to $-2\delta(x)$. The strength suddenly falls to 1. Find the mean energy conditional on the particle being in the continuum.|4|The original energy was $-2$ and the change adds $|\psi(0)|^2=2$, giving zero overall. Bound weight $8/9$ now has energy $-1/2$. The other $1/9$ must contribute $4/9$ to the total mean.
+
+The harmonic oscillator|Lectures 13–15
+Factor the quadratic Hamiltonian with $a=\sqrt{m\omega/(2\hbar)}x+ip/\sqrt{2m\hbar\omega}$. The canonical commutator gives $[a,a^\dagger]=1$. Positivity of $a^\dagger a$ forces the lowering ladder to stop at a Gaussian satisfying $a|0\rangle=0$.
+H=\hbar\omega(a^\dagger a+\tfrac12),\quad a|n\rangle=\sqrt n|n-1\rangle
+Raising gives $\sqrt{n+1}|n+1\rangle$. Write $x=x_0(a+a^\dagger)$ with $x_0=\sqrt{\hbar/(2m\omega)}$. Each factor changes the level by one. For products apply the rightmost operator first, keeping every path to the desired final state.
+Compute a mean square|Only the return paths $aa^\dagger$ and $a^\dagger a$ survive between equal levels. They give $n+1$ and $n$, hence $\langle x^2\rangle_n=x_0^2(2n+1)$.
+Find $|\langle5|x^2|3\rangle|^2/x_0^4$.|20|Two raises contribute $\sqrt{4\cdot5}$ before squaring.
+Find $\langle2|x^4|2\rangle/x_0^4$.|39|Square the norm of $x^2|2\rangle/x_0^2$. Its three squared coefficients are 2, 25 and 12.
+For $(|0\rangle+i|1\rangle)/\sqrt2$ find $\langle x\rangle/x_0$ at $\omega t=\pi/2$.|1|The relative coefficient becomes real and positive, so the two cross terms add.
+Which transition is forbidden by an $x^3$ perturbation at first order?~$2\to4$~$2\to5$~$2\to1$|0|Three single steps always change parity.
+In level 4 find $\Delta x\Delta p/\hbar$.|4.5|Both variances scale by $2n+1$ relative to the ground state.
+An oscillator in the ground state suddenly changes frequency from $\omega$ to $3\omega$ at fixed mass. Find the expected new excitation number.|1/3|The old kinetic and potential means are each $\hbar\omega/4$. The potential term grows ninefold, so the new mean energy is $10\hbar\omega/4$. Divide by $3\hbar\omega$ and subtract the new zero-point contribution $1/2$.
+
+#Scattering and central forces
+Steps, barriers and resonances|Lectures 16–19
+At a finite step match $e^{ikx}+re^{-ikx}$ to $te^{iqx}$. Continuity gives $1+r=t$ and $k(1-r)=qt$. Transmission counts flux, so differing velocities matter.
+r=\frac{k-q}{k+q},\quad T=\frac{q}{k}|t|^2=\frac{4kq}{(k+q)^2}
+For imaginary $q$ a semi-infinite step reflects all current despite penetration. In a finite layer a second interface allows tunneling. With equal exterior media and real interior wavenumber, reflections cancel at $qL=n\pi$. A rapid transmission phase change delays the outgoing packet by $\hbar\,d\arg t/dE$ relative to free travel.
+Locate a resonance|In units $\hbar^2/(2m)=1$, a well of depth 3 and width $\pi$ gives $q^2=E+3$. The first positive resonant energy occurs at $q=2$, so $E=1$.
+A step removes 75% of the incident kinetic energy. Find reflection probability to four decimals.|0.1111|The wavenumber halves, giving amplitude $1/3$.
+For $k=5,q=2$ find $|t|^2$ to four decimals.|2.0408|Continuity gives $t=10/7$. Its square is not the transmitted fraction.
+A thick barrier has decay constant 3. By what factor does transmission change if width increases by $\ln2/3$ in the leading exponential approximation?|0.25|The intensity factor is $e^{-2\kappa\Delta L}$.
+Near a resonance $t=C/(E-E_0+i\Gamma/2)$. Find the peak delay in units $\hbar/\Gamma$.|2|Differentiate the phase using the imaginary part of $t'/t$ at the peak.
+Which continuation of an outgoing wave $e^{ik|x|}$ describes a bound tail?~$k=i\kappa,\ \kappa>0$~$k=-i\kappa,\ \kappa>0$~Real nonzero $k$|0|A positive imaginary wavenumber gives exponential decay on both sides.
+For a well with interior wavenumber $q$ and exterior $k$, use $T^{-1}=1+(q^2-k^2)^2\sin^2(qL)/(4k^2q^2)$. In units $\hbar^2/(2m)=1$ take depth 3 and $L=\pi$. Find $\lim_{E\to1}(1-T)/(E-1)^2$ to four decimals.|0.3470|At resonance $q=2,k=1$. The prefactor is $9/16$ and $dq/dE=1/4$. Linearize the sine before squaring to obtain $9\pi^2/256$.
+
+Angular momentum and radial motion|Lectures 20–21
+For a central potential separate $\psi=R(r)Y_\ell^m(\theta,\phi)$. Spherical harmonics diagonalize $L^2$ and $L_z$ with eigenvalues $\hbar^2\ell(\ell+1)$ and $\hbar m$. Each nonnegative integer $\ell$ admits $m=-\ell,\ldots,\ell$.
+-\frac{\hbar^2}{2\mu}u''+\left(V+\frac{\hbar^2\ell(\ell+1)}{2\mu r^2}\right)u=Eu
+Setting $u=rR$ absorbs the radial volume factor. Normalize $\int_0^\infty|u|^2dr=1$ for normalized harmonics. Regular solutions for nonsingular potentials behave like $u\sim r^{\ell+1}$ near zero. The centrifugal term suppresses high angular momentum there.
+Find a circular minimum|For $V=-g/r$ differentiate the effective potential. The stationary radius is $\hbar^2\ell(\ell+1)/(\mu g)$ for $\ell>0$. The repulsive term dominates at smaller radii.
+If $L^2=20\hbar^2$, how many distinct $L_z$ values occur?|9|Solve $\ell(\ell+1)=20$ and count $2\ell+1$.
+For $\ell=2$ in a smooth potential, what power of small $a$ controls probability inside radius $a$?|7|Integrate $r^{2\ell+2}$.
+For $R=Cr e^{-2r}$ find the most probable radius.|1|Maximize $r^4e^{-4r}$ by logarithmic differentiation.
+With $\hbar=\mu=g=1$ and $\ell=2$ find the minimum effective Coulomb potential to four decimals.|-0.0833|At $r=6$ the terms are $-1/6+3/36$.
+Which angular factor corresponds to $m=-2$?~$e^{-2i\phi}$~$e^{2i\phi}$~$\cos 2\phi$|0|Apply $-i\hbar\partial_\phi$. The cosine contains both signs.
+The radial trial state $R=Cr e^{-ar}$ has $\ell=1$ and $a=2$. Find $\langle 1/r^2\rangle$.|4/3|Divide $\int_0^\infty r^2 e^{-4r}dr$ by $\int_0^\infty r^4 e^{-4r}dr$. Using $n!/4^{n+1}$ gives $16/12$. The volume factor is essential.
+
+The hydrogen atom|Lecture 22
+Separate center-of-mass motion from relative motion using reduced mass $\mu=m_em_p/(m_e+m_p)$. For attraction $-g/r$, regularity and decay force the radial power series after extracting the exponential and origin factors to terminate.
+a_0=\frac{\hbar^2}{\mu g},\quad E_n=-\frac{\mu g^2}{2\hbar^2 n^2},\quad n=n_r+\ell+1
+The radial node count $n_r$ is nonnegative, so $\ell$ ends at $n-1$. Summing $2\ell+1$ gives $n^2$ spatial states before spin or corrections. Photon energy equals the positive level difference. For ordinary hydrogen the binding scale is about 13.6 eV.
+Distinguish density from probability|The ground state is proportional to $e^{-r/a_0}$. Density peaks at the origin, but radial probability is proportional to $r^2e^{-2r/a_0}$. Its maximum is one Bohr radius out.
+How many spatial states at $n=5$ have $m=1$?|4|Allowed orbital values are 1 through 4, one state each.
+Find the energy in eV of a $4\to2$ photon using 13.6 eV.|2.55|Compute $13.6(1/4-1/16)$.
+A state has two radial nodes and $L^2=12\hbar^2$. Find $n$.|6|The orbital number is 3. Add two nodes and one.
+For a hydrogenic ion double both reduced mass and nuclear charge. Find the ratio of new to old binding energies at fixed $n$.|8|Binding scales as $\mu Z^2$.
+What is the ground-state probability beyond $a_0$?~$5e^{-2}$~$e^{-2}$~$3e^{-2}$|0|Integrate $4s^2e^{-2s}$ from 1 to infinity using parts twice.
+The nuclear charge suddenly doubles for an atom initially in the hydrogen ground state, with mass fixed. Find the new ground-state probability to four decimals.|0.7023|For inverse radius $a$, the normalized state is $\sqrt{a^3/\pi}e^{-ar}$. Integrate the product at $a,2a$ with measure $4\pi r^2dr$. Squaring gives $8^2\cdot2^3/3^6=512/729$.
+
+@Quantum Mechanics II|8.05|Fall 2013|8-05-quantum-physics-ii-fall-2013|Barton Zwiebach|Build the language of quantum states, spin, and entanglement.
+#States and operators
+Wave mechanics and variational bounds|Chapter 1
+For a static Hamiltonian, expand a normalized state in an orthonormal energy basis. Squared coefficients are probabilities, so the mean energy cannot fall below the lowest energy. This observation turns a guess for a wavefunction into a rigorous upper bound.
+E_0\le\frac{\langle f|H|f\rangle}{\langle f|f\rangle}=\frac{\sum_n E_n|c_n|^2}{\sum_n |c_n|^2}
+Choose a trial family respecting the boundary conditions. Evaluate the kinetic term using $\hbar^2\int|f'|^2dx/(2m)$ when boundary terms vanish. Vary a width to balance localization cost against potential energy. Orthogonality to every lower state gives a corresponding excited-state bound.
+Optimize a Gaussian|Set $\hbar=m=\omega=1$. For $f=e^{-ax^2/2}$, the mean oscillator energy is $(a+1/a)/4$. Differentiation gives $a=1$, recovering the exact ground energy $1/2$.
+Minimize $E(s)=2/s^2+8s^2$ for positive width. Give the energy.|8|At the minimum the terms match at 4 each.
+A state has mean energy 3, ground energy 2 and next energy 7. What is the largest possible excited probability?|0.2|Each excited unit of probability costs at least 5 above the ground.
+For $H=-d^2/dx^2$ on the unit box use $f=x(1-x)$. Find the variational energy.|10|The derivative norm squared is $1/3$ and the norm squared is $1/30$.
+Which trial restriction bounds the first excited energy from above in a regular symmetric 1D confining potential?~Odd parity~Even parity~Real coefficients alone|0|The ground state is even and the first excited state is odd.
+For $E(a)=a/4+3/(4a^2)$ find the cube of the optimal positive $a$.|6|Set $1/4-3/(2a^3)=0$.
+For $H=-\tfrac12d^2/dx^2-|g|\delta(x)$ take $|g|=2$ and trial state $e^{-ax^2/2}$. Find the best Gaussian upper bound to four decimals.|-1.2732|The normalized density at zero is $\sqrt{a/\pi}$, and the kinetic energy is $a/4$. Minimize the quadratic in $\sqrt a$ to get $\sqrt a=4/\sqrt\pi$, with energy $-4/\pi$ above the exact value $-2$.
+
+Spin one-half and the Pauli matrices|Chapter 2
+A Stern–Gerlach analyzer resolves spin along a chosen axis into two beams. In the $z$ basis, $\sigma_z$ gives signs $+1,-1$, $\sigma_x$ swaps amplitudes and $\sigma_y$ sends $(a,b)$ to $(-ib,ia)$. Physical spin is $\hbar\boldsymbol\sigma/2$.
+|+\mathbf n\rangle=\binom{\cos(\theta/2)}{e^{i\phi}\sin(\theta/2)},\quad P_{+\mathbf n}=\frac{I+\mathbf n\cdot\boldsymbol\sigma}{2}
+Multiply Pauli matrices using $(\mathbf a\cdot\sigma)(\mathbf b\cdot\sigma)=(\mathbf a\cdot\mathbf b)I+i(\mathbf a\times\mathbf b)\cdot\sigma$. For a spin prepared along $\mathbf a$, the probability of passing a positive $\mathbf b$ filter is $(1+\mathbf a\cdot\mathbf b)/2$.
+Crossed filters|Start at $+z$, retain $+x$, then retain $-z$. Each stage keeps half, leaving one quarter of the initial beam. The intermediate measurement changes the state.
+For $(1,2i)^T/\sqrt5$ find the probability of $+y$.|0.9|Overlap with $(1,i)/\sqrt2$ is $3/\sqrt{10}$.
+A $+z$ beam passes a positive filter at polar angle $\pi/3$ and then a negative $z$ filter. Find the total survival fraction.|0.1875|Multiply $3/4$ by $1/4$.
+Find the coefficient of $iI$ in $\sigma_y\sigma_x\sigma_z$.|-1|The reversed pair gives $-i\sigma_z$.
+A pure spin has $\langle\sigma_x\rangle=0.6,\langle\sigma_y\rangle=0$. Find the smaller possible $+z$ probability.|0.1|Unit Bloch length gives $z=\pm0.8$.
+Which operation changes a $+x$ spin to a physically orthogonal state?~$\sigma_z$~$-\!I$~$\sigma_x$|0|Changing the sign of the lower amplitude produces $-x$.
+Starting at spin up along $z$, use three intermediate positive filters and then a final negative $z$ filter. Arrange the four rotations in equal steps along one meridian. Find the retained fraction to four decimals.|0.5308|Each step rotates the selected axis by $\pi/4$. Each survival probability is $\cos^2(\pi/8)$. Multiply all four to obtain $\cos^8(\pi/8)$.
+
+Vector spaces and adjoints|Chapter 3
+A complex inner product conjugates its first argument. Define the adjoint by moving an operator across the inner product. In an orthonormal basis this takes the conjugate transpose. Hermitian operators equal their adjoints, while unitary operators have adjoints equal to their inverses.
+\langle u|Av\rangle=\langle A^\dagger u|v\rangle,\qquad P=\sum_j|e_j\rangle\langle e_j|
+For an orthonormal set the sum projects onto its span. Applying it twice has the same effect as once. For a nonorthogonal basis matrix $B$, the Gram matrix $G=B^\dagger B$ enters the inner product, and the coordinate adjoint becomes $G^{-1}A^\dagger G$.
+Project in complex space|Let $v=(1,i)^T/\sqrt2$. The projector $vv^\dagger$ has rows $(1,-i)/2,(i,1)/2$. Applying it to $(1,0)^T$ returns $(1,i)^T/2$, with squared length $1/2$.
+Find $|\langle u|v\rangle|^2$ for $u=(1,i,2)$ and $v=(i,2,1)$ without normalization.|5|The inner product is $2-i$.
+If $G=\operatorname{diag}(2,5)$ and $A$ swaps coordinates, find entry $(1,2)$ of the coordinate adjoint.|2.5|Scale column two by 5 and row one by $1/2$.
+For a rank-three orthogonal projector on eight dimensions find $\operatorname{tr}(2P-I)$.|-2|Three positive and five negative eigenvalues contribute.
+For Hermitian $A,B$, which expression must be Hermitian?~$i[A,B]$~$AB$~$i(AB+BA)$|0|The commutator changes sign under adjoint, as does the imaginary unit.
+Two normalized vectors have overlap magnitude 0.8. Find the determinant of their Gram matrix.|0.36|The diagonal product is 1 and the off-diagonal product is 0.64.
+Let $P,Q$ be rank-one orthogonal projectors onto normalized vectors with overlap magnitude $3/5$. Find $\operatorname{tr}([P,Q]^\dagger[P,Q])$.|0.4608|Expand the product and use cyclicity and idempotence to get $2\operatorname{tr}(PQ)-2\operatorname{tr}(PQPQ)$. The traces are $9/25$ and its square.
+
+Dirac notation and completeness|Chapter 4
+A ket denotes a vector independently of coordinates. Its bra maps another ket to a scalar. An outer product $|u\rangle\langle v|$ extracts an amplitude along $v$ and returns that multiple of $u$. Insert an identity between operators to expose intermediate states.
+I=\sum_n|n\rangle\langle n|=\int dx\,|x\rangle\langle x|,\qquad \psi(x)=\langle x|\psi\rangle
+Position eigenkets use delta normalization $\langle x|x'\rangle=\delta(x-x')$. With $\langle x|p\rangle=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$, inserting the position identity into $\langle p|\psi\rangle$ yields the Fourier transform with the negative exponent.
+Multiply dyads|For $A=|a\rangle\langle b|$ and $B=|c\rangle\langle d|$, the middle pair contracts to $\langle b|c\rangle$. The trace of the remaining dyad supplies $\langle d|a\rangle$.
+Normalized $a,b$ have overlap magnitude $1/3$. Find $\operatorname{tr}(P_aP_bP_a)$ as a fraction.|1/9|Contract the middle overlaps. The remaining projector has trace one.
+In an orthonormal basis $A=2|1\rangle\langle2|+3|2\rangle\langle1|$. Find $\langle2|A^4|2\rangle$.|36|Each pair of actions contributes 6.
+Evaluate $\int_{-\infty}^\infty x^2\delta(3x-6)\,dx$ as a fraction.|4/3|The root is 2 and the scale factor is $1/3$.
+Which kernel represents momentum in the position basis?~$-i\hbar\partial_x\delta(x-x')$~$x\delta(x-x')$~$\delta(x+x')$|0|Integration against a test wave must return its derivative times $-i\hbar$.
+For $A=|u\rangle\langle v|$ with vector lengths 2 and 3 find $\operatorname{tr}(A^\dagger A)$.|36|The trace is the product of squared lengths.
+The integral operator $K$ on $[0,1]$ has kernel $K(x,y)=1+xy$. Find the product of its nonzero eigenvalues.|1/12|All outputs lie in the span of $1,x$. In this basis the columns are $(1,1/2)$ and $(1/2,1/3)$. The eigenvalue product is the determinant $1/3-1/4$ despite this basis being nonorthogonal.
+
+#Measurements and dynamics
+Compatibility and uncertainty|Chapter 5
+Subtract each observable’s mean and apply Cauchy–Schwarz to the resulting two state vectors. Keeping the imaginary part of their overlap gives a lower bound. The real part contains covariance, so a zero commutator expectation need not imply a sharp pair.
+\Delta A\,\Delta B\ge\tfrac12|\langle[A,B]\rangle|,\quad [A,BC]=[A,B]C+B[A,C]
+Commuting Hermitian matrices admit a common orthonormal eigenbasis. If one eigenvalue is degenerate, diagonalize the other operator inside that eigenspace. A measurement projects onto the whole eigenspace and preserves relative amplitudes within it under ideal projection.
+Apply the product rule|Since $[x,p]=i\hbar$, expanding $[x,p^2]$ gives $2i\hbar p$. Therefore $\Delta x\,\Delta(p^2)\ge\hbar|\langle p\rangle|$.
+With $\hbar=1$ and $\langle x^2\rangle=6$, find the commutator lower bound on $\Delta(x^3)\Delta p$.|9|Use $[x^3,p]=3i\hbar x^2$.
+For a $+z$ spin find $\Delta S_x\Delta S_y/\hbar^2$.|0.25|Each transverse variance is $\hbar^2/4$.
+If $A=\operatorname{diag}(1,1,2)$, how many real parameters describe a commuting Hermitian matrix?|5|A Hermitian two-dimensional block contributes four, plus one scalar.
+Which condition suffices for simultaneous diagonalization of finite Hermitian matrices?~Vanishing commutator as an operator~Zero mean commutator in one state~Equal spectra|0|Commutation makes each eigenspace invariant.
+Project $(1,2,3)^T/\sqrt{14}$ onto the first two coordinates and normalize. Find the subsequent probability of coordinate two.|0.8|Renormalize the surviving weights 1 and 4.
+For a pure spin half with $\langle\sigma_z\rangle=0.6$, find the largest possible value of $\Delta\sigma_x\Delta\sigma_y$.|0.68|Write $a=\langle\sigma_x\rangle^2,b=\langle\sigma_y\rangle^2$. Their sum is 0.64. The product of variances $(1-a)(1-b)$ is largest at $a=b=0.32$. Take the square root.
+
+Quantum dynamics and coherent states|Chapter 6
+Schrödinger evolution moves kets with $U=e^{-iHt/\hbar}$ for constant $H$. Heisenberg evolution instead moves operators by $A_H=U^\dagger AU$. Differentiating for an operator without explicit time dependence yields the commutator equation.
+\dot A_H=\frac{i}{\hbar}[H,A_H],\qquad a_H(t)=ae^{-i\omega t}
+A coherent state obeys $a|\alpha\rangle=\alpha|\alpha\rangle$. The number-basis recurrence gives Poisson weights $e^{-|\alpha|^2}|\alpha|^{2n}/n!$. Evolution rotates $\alpha$ and leaves the widths fixed. Squeezing scales conjugate widths by reciprocal factors.
+Read the phase|For $\alpha=2i$, the initial mean position vanishes. After a quarter period the amplitude is 2. Since $x=x_0(a+a^\dagger)$, the mean is then $4x_0$.
+A coherent state has $\alpha=1+2i$. Find $P_3/P_2$.|5/3|Adjacent Poisson weights differ by the mean divided by 3.
+For $\alpha=3-4i$ find the energy variance in units $(\hbar\omega)^2$.|25|Poisson variance equals its mean, and zero-point energy has no variance.
+With $H=\hbar\omega(N+1/2)$ what is $[N,a^3]$?~$-3a^3$~$3a^3$~$-a$|0|Each lowering operator contributes one minus sign in the product rule.
+A minimum-uncertainty Gaussian has position variance reduced by a factor of nine and remains at the minimum. Find the momentum width ratio.|3|Position width falls by three, so momentum width triples.
+For $\alpha=1+i$ find $\langle x\rangle/x_0$ after half a period.|-2|The amplitude changes sign. Take twice its real part.
+An oscillator starts in a coherent state with $|\alpha|^2=2$. Find the probability of passing a projection onto the original state after one quarter period to four decimals.|0.0183|Sum the number weights with phase $(-i)^n$. The overlap up to a global phase is $e^{-2}\sum_n(-2i)^n/n!=e^{-2-2i}$. The probability is $e^{-4}$.
+
+Two-state systems and resonance|Chapter 7
+Every two-dimensional Hermitian Hamiltonian is an identity shift plus a real vector dotted into Pauli matrices. The shift gives a common phase. The vector sets the precession axis, and its magnitude sets half the level splitting.
+H=\frac{\hbar}{2}(\Delta\sigma_z+\Omega\sigma_x),\quad P_{\downarrow}(t)=\frac{\Omega^2}{s^2}\sin^2(st/2)
+Here $s=\sqrt{\Delta^2+\Omega^2}$ and the initial spin is up. Squaring the Pauli combination gives $s^2 I$, separating the exponential into sine and cosine. In a rotating frame $\Delta$ is the detuning. Off resonance, part of the initial spin lies along the precession axis.
+Design a pulse|On resonance a duration $\pi/|\Omega|$ flips the spin. A half-length pulse creates equal probabilities. If $\Delta=\Omega$ instead, even the optimal duration transfers only half the population.
+For $\Omega=3,\Delta=4$ find the maximum flip probability.|0.36|Use the transverse squared fraction $9/25$.
+With those same values find the earliest peak time divided by $\pi$.|0.2|The first peak satisfies $5t=\pi$.
+A matrix has diagonal $7,1$ and off-diagonal $4i,-4i$. Find its energy gap.|10|The half-gap is $\sqrt{3^2+4^2}$.
+Which change leaves every transition probability invariant?~Add a time-dependent scalar times identity~Reverse only the detuning for any input and analyzer~Double the coupling at fixed duration|0|A scalar commutes at all times and contributes a global phase.
+Average the flip probability over one period when $\Delta=2\Omega\ne0$.|0.1|Multiply the peak $1/5$ by the average sine square $1/2$.
+An up spin evolves under $H_1=\hbar\sigma_x/2$ for time $\pi/2$, then $H_2=\hbar(\sigma_x+\sigma_z)/(2\sqrt2)$ for time $\pi$. Find the probability of measuring $+y$.|1|After the first rotation the Bloch vector points along negative y. The second axis is perpendicular to y, so a half-turn reverses that vector. Equivalently multiply the spinor by $-i(\sigma_x+\sigma_z)/\sqrt2$.
+
+#Composite systems and rotations
+Tensor products and entanglement|Chapter 8
+A pair of two-level systems needs four basis amplitudes. A product state has coefficients $C_{ij}=a_i b_j$, so its coefficient matrix has rank one. A pure state with more than one nonzero singular value is entangled.
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2},\quad (A\otimes I)|\Phi^+\rangle=(I\otimes A^T)|\Phi^+\rangle
+Measure one subsystem by projecting only that factor. The squared norm gives the probability. Normalize what remains to predict conditional outcomes. In teleportation a Bell measurement selects one of four corrections, so the receiver needs two classical bits to recover the unknown state.
+Test separability|The amplitudes $(1,2,2,4)/5$ form a matrix with zero determinant. They factor into two copies of $(1,2)/\sqrt5$. Changing only the last sign gives a nonzero determinant and entangles the pair.
+For amplitudes $(1,i,2,-1)/\sqrt7$ find the probability the second bit is 0 given the first is 1.|0.8|The selected row has squared weights 4 and 1.
+Find $\langle\sigma_y\otimes\sigma_y\rangle$ for $\Phi^+$.|-1|The operation swaps the two terms and negates both.
+For a singlet, spin axes make angle $\pi/3$. Find the probability of equal signs.|0.25|Correlation is $-\cos\theta$. Equal signs have probability $(1-\cos\theta)/2$.
+Which coefficient list is separable after normalization?~$(1,i,i,-1)$~$(1,i,i,1)$~$(0,1,1,0)$|0|Only the first reshaped matrix has zero determinant.
+How many orthogonal states span the product of spin 1, spin 2 and spin one-half spaces?|30|Multiply dimensions $3\cdot5\cdot2$.
+Two qubits have normalized amplitudes $(2,1,1,2)/\sqrt{10}$. Find the maximum squared overlap with any normalized product state.|0.9|For a fixed first factor maximize over the second by Cauchy–Schwarz. The remaining maximum is the squared largest singular value of the coefficient matrix. Its singular values are $3/\sqrt{10}$ and $1/\sqrt{10}$.
+
+Angular momentum algebra|Chapter 9
+Rotations have generators satisfying $[J_x,J_y]=i\hbar J_z$ and cyclic permutations. The square $J^2$ commutes with all components. Label common states by $j,m$ and use $J_\pm=J_x\pm iJ_y$ to change the projection.
+J_\pm|j,m\rangle=\hbar\sqrt{j(j+1)-m(m\pm1)}\,|j,m\pm1\rangle
+The norm must stay nonnegative, so the ladder ends at $\pm j$. This permits integer or half-integer $j$. Orbital wavefunctions require integer $\ell$ for single-valuedness. In central potentials the radial equation depends on $\ell$, leaving the projections degenerate.
+Measure transverse fluctuations|In a $J_z$ eigenstate the two transverse mean squares are equal by axial symmetry. Subtract $\hbar^2m^2$ from $\hbar^2j(j+1)$ and divide by two for either one.
+Find $\|J_+^2|3,0\rangle\|^2/\hbar^4$.|120|The successive squared factors are 12 and 10.
+In $|2,1\rangle$ find $\langle J_x^2\rangle/\hbar^2$.|2.5|Use $(6-1)/2$.
+For spin 1 in $m_z=0$ find the probability of $m_x=0$.|0|The mean square along x is $\hbar^2$, exhausting the combined probability of the two nonzero outcomes.
+Which operator commutes with $J_z$?~$J_+J_-$~$J_x$~$J_+^2$ for arbitrary spin|0|The raising and lowering shifts cancel.
+In a 3D isotropic oscillator shell $n_x+n_y+n_z=4$, find the spatial degeneracy.|15|Count nonnegative triples via $\binom62$, equivalently sum multiplicities for $\ell=4,2,0$.
+For $|j=2,m=0\rangle$ find $\langle J_x^4\rangle/\hbar^4$.|12|Apply $(J_++J_-)^2/(4\hbar^2)$. The return amplitude is 3 and each of the two extreme projections has amplitude $\sqrt{24}/4$. Sum the three squared magnitudes.
+
+Adding angular momenta|Chapter 10
+Combine two angular momenta by adding operators on separate factors. The projections add directly, while total $j$ runs by single steps from $|j_1-j_2|$ to $j_1+j_2$. Expand the square to diagonalize scalar interactions.
+\mathbf J_1\cdot\mathbf J_2=\tfrac12(J^2-J_1^2-J_2^2)
+Start with the unique highest-weight product and lower with $J_{1-}+J_{2-}$. Normalize each result. At a given projection the unused orthogonal combinations start new multiplets. This constructs the coefficients connecting coupled and product bases.
+Split two spins|For two spin halves, lowering the fully up state gives the symmetric combination of opposite spins. The antisymmetric combination is the singlet. In units of $\hbar^2$ the dot product gives $1/4$ for the triplet and $-3/4$ for the singlet.
+Couple $j_1=2,j_2=3/2$. How many independent states have total $m=1/2$?|4|Each multiplet from $1/2$ through $7/2$ contributes once.
+For $\ell=2,s=1/2,j=3/2$ find $\langle L\cdot S\rangle/\hbar^2$.|-1.5|Compute $(15/4-6-3/4)/2$.
+Two spin ones form $|2,1\rangle$. Find the probability of measuring $m_1=0$.|0.5|Lower the top state once. Equal lowering coefficients give equal probabilities.
+Which total spin is absent when adding $3/2$ and $1/2$?~0~1~2|0|The lower endpoint is one.
+For $H=A\mathbf I\cdot\mathbf S/\hbar^2$, $I=3/2,S=1/2$, find $(E_2-E_1)/A$.|2|The individual squares cancel, leaving $(6-2)/2$.
+Combine spin 1 and spin one-half in $|j=3/2,m=-1/2\rangle$. Find the probability that the spin-one particle has $m_1=-1$.|1/3|Raise the lowest product once. The amplitudes for changing the first and second spin are $\sqrt2$ and 1 respectively. Only the second path leaves $m_1=-1$, giving weight $1/3$.
+
+@Quantum Mechanics III|8.06|Spring 2016|8-06-quantum-physics-iii-spring-2016|Aram Harrow and Robert L. Jaffe|Approximate complex systems and explore many-particle physics.
+#Time-independent approximations
+Perturbation theory and level shifts|Chapter 1.1 · Problem set 1
+For $H=H_0+\lambda V$, expand an isolated level and its eigenvector in powers of $\lambda$. Project the first-order equation onto the original state to get $E_n^{(1)}=V_{nn}$. Projection onto other levels gives mixing coefficients $V_{kn}/(E_n^0-E_k^0)$.
+E_n^{(2)}=\sum_{k\ne n}\frac{|V_{kn}|^2}{E_n^0-E_k^0}
+The second-order term comes from mixing out and back. For a ground state every denominator is negative, so coupling lowers it. Compare $\lambda|V_{kn}|$ to the gap before trusting the expansion. A small denominator can outweigh a weak perturbation.
+Perturb an oscillator|For $V=x^4$, applying $x^2$ to the ground state gives $x_0^2(|0\rangle+\sqrt2|2\rangle)$. Its squared norm gives the first-order coefficient $3x_0^4$. Here $x_0^2=\hbar/(2m\omega)$.
+Levels $0,2,5$ couple from the ground with elements $2i,5$. Find $E_0^{(2)}$.|-7|Sum $-4/2-25/5$.
+For $H=\begin{pmatrix}2&3\lambda\\3\lambda&8\end{pmatrix}$ find the coefficient of $\lambda^2$ in the upper energy.|1.5|The squared coupling 9 divides by the positive gap 6.
+For $V=x^4$ find the first excited oscillator shift coefficient in units $x_0^4$.|15|The squared norm of $3|1\rangle+\sqrt6|3\rangle$ gives 15.
+A parity-odd perturbation acts on a nondegenerate parity eigenstate. Which energy coefficient must vanish?~First order~Second order~Every even order|0|The diagonal integrand is odd, while intermediate states of opposite parity can contribute at second order.
+For $H_0=\operatorname{diag}(1,4,5)$ with ground couplings 3 and 8, find the squared norm of the first-order state coefficient in intermediate normalization.|5|Square the two mixing coefficients $-1,-2$ and add.
+In oscillator units $\hbar=m=\omega=1$, find the second-order ground energy coefficient for $V=x^4$.|-21/8|Apply $x^2$ twice. The excited components of $x^4|0\rangle$ are $(6\sqrt2|2\rangle+\sqrt{24}|4\rangle)/4$. Divide their squared magnitudes by $-2$ and $-4$ respectively, then add.
+
+Degeneracy and atomic structure|Chapter 1.1–1.2 · Problem set 2
+A degenerate unperturbed energy does not select a preferred basis within its eigenspace. Project $V$ into that space and diagonalize there first. Its eigenvalues are the linear energy shifts. Only states outside the block belong in the second-order denominators.
+W=PVP,\qquad W^{(2)}_{ij}=\sum_{k\notin P}\frac{V_{ik}V_{kj}}{E^0-E_k^0}
+For hydrogen, different effects favor different bases. Spin-orbit coupling is diagonal in total angular momentum. A weak magnetic field splits a fixed multiplet by $\Delta E=\mu_B B g_j m_j$. A uniform electric field couples opposite parities, so degenerate opposite-parity levels can split linearly.
+Resolve a crossing|Two degenerate states of opposite parity coupled by a real dipole element $d$ give a block with zero diagonal and off-diagonal $d$. Its symmetric and antisymmetric combinations shift by $d$ and $-d$. Taking only diagonal expectations would miss both.
+A degenerate block has diagonal 1 and 5 and off-diagonal $i\sqrt5,-i\sqrt5$. Find the larger first-order coefficient.|6|Mean 3 plus $\sqrt{4+5}$ gives 6.
+Three degenerate states couple to one external state 4 units higher through $(1,2,2)$. With zero first-order block find the nonzero second-order eigenvalue.|-2.25|The effective block is a negative outer product divided by 4. Its nonzero eigenvalue is its trace.
+A weak-field $j=3/2$ level has $g_j=4/3$. Find its full spread in units $\mu_B B$.|4|The largest and smallest projections differ by 3.
+Which hydrogenic pair can mix under a perturbation proportional to $z$ ignoring spin?~$2s$ and $2p,m=0$~$2s$ and $2p,m=1$~$2p,m=1$ and $2p,m=-1$|0|The angular factor $\cos\theta$ preserves $m$ and changes parity.
+A block has every diagonal entry 2 and every off-diagonal entry $-1$ in dimension four. Find its lowest shift.|-1|The uniform vector has eigenvalue $2-3$. The perpendicular space has eigenvalue 3.
+A degenerate pair has first-order matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and couplings 2 and 4 to a single state six units higher. Find the second-order coefficient of the branch with linear shift $-1$.|-1/3|The lower combination is $(1,-1)/\sqrt2$. Its coupling is $(2-4)/\sqrt2$, whose squared magnitude is 2. The external denominator is $-6$.
+
+WKB and tunneling|Chapter 1.3 · Problem sets 2–3
+When momentum $p=\sqrt{2m(E-V)}$ varies little over a wavelength, the phase accumulates as $\int p\,dx/\hbar$. Flux conservation sets the traveling amplitude proportional to $1/\sqrt p$. Near a turning point $p=0$ this approximation fails and local matching supplies a phase shift.
+\int_a^b p\,dx=\pi\hbar(n+\tfrac12),\quad T\approx\exp\left(-2\int_c^d |p|\,dx/\hbar\right)
+The first expression uses two smooth turning points and starts at $n=0$. One hard wall and one smooth turn replace $1/2$ by $3/4$. The second gives the dominant transmission exponential across a thick forbidden region. A tunnel splitting scales with amplitude, not its square.
+Scale a quartic well|For $V=\alpha x^4$ the turning distance scales as $E^{1/4}$ and momentum as $E^{1/2}$. Rescale the integral by the turning distance. The action scales as $E^{3/4}$, giving $E_n\propto(n+1/2)^{4/3}$.
+For $V\propto |x|^6$, find the exponent of $n+1/2$ in WKB energies.|1.5|Action scales as $E^{1/6+1/2}$, so invert that exponent.
+For a triangular barrier $V-E=9-x$ from 0 to 9 in units $2m=\hbar=1$, find $-\ln T$ to leading order.|36|Twice the integral of $\sqrt{9-x}$ gives 36.
+For a linear gravitational well above a hard floor find the WKB ratio $E_1/E_0$ to four decimals.|1.7592|The action scales as $E^{3/2}$, giving $(7/3)^{2/3}$.
+Which local condition supports WKB away from a turn?~$\hbar|p'|\ll p^2$~$\hbar|p'|\gg p^2$~$p=0$|0|The fractional change over a reduced wavelength must be small.
+If the forbidden action grows by $\hbar\ln 5$, find the ratio of new to old double-well splitting at fixed prefactor.|0.2|Splitting scales with $e^{-S/\hbar}$.
+In units $2m=\hbar=1$ take a smooth barrier $V(x)=9-x^2$ at energy 5. Find the leading WKB value of $-\ln T$ divided by $\pi$.|4|The turns lie at $\pm2$. The action integral is the area under $\sqrt{4-x^2}$, a semicircle of area $2\pi$. Probability doubles the exponent.
+
+#Time evolution and scattering
+Driven transitions and light|Chapter 2.1–2.2 · Problem sets 3–4
+Factor out the unperturbed phases and integrate the remaining coupling once. For a system starting in $i$ the first-order transition amplitude samples the perturbation at the frequency $\omega_{fi}=(E_f-E_i)/\hbar$.
+c_f^{(1)}(t)=-\frac i\hbar\int_0^t V_{fi}(s)e^{i\omega_{fi}s}\,ds
+A sinusoidal drive contributes two frequencies. Near resonance one phase changes slowly, building amplitude proportional to time until depletion matters. For a continuum, integrating the narrow peak gives the golden rule $\Gamma=2\pi|V_{fi}|^2\rho(E_f)/\hbar$ for the resonant Fourier component.
+A rectangular pulse|For constant coupling $v$ over duration $T$, integration gives $P=4|v|^2\sin^2(\omega T/2)/(\hbar\omega)^2$ at leading order. The limit at zero frequency is $|vT/\hbar|^2$.
+Set $\hbar=1,v=0.2,\omega=2,T=\pi/2$ for a rectangular pulse. Find leading probability.|0.04|The sine is one and the denominator cancels the factor four.
+A resonant drive $V_{fi}=0.1\cos(\omega_{fi}t)$ lasts 4 units with $\hbar=1$. Drop the fast term. Find leading probability.|0.04|The resonant component is 0.05. Square its time integral.
+The transition matrix element triples while the density of final states halves. Find the golden-rule rate ratio.|4.5|The squared element grows ninefold.
+For a pulse $V_{fi}=ve^{-at}$ starting at zero, which denominator controls leading probability?~$a^2+\omega_{fi}^2$~$(a+\omega_{fi})^2$~$a^2-\omega_{fi}^2$|0|The amplitude contains $1/(a-i\omega_{fi})$. Take its modulus squared.
+An oscillator couples to light through $x$. Find the ratio of squared elements for $3\to2$ versus $1\to0$.|3|The lowering matrix element scales as the square root of the initial number.
+Two identical short pulses individually give transition probability 0.01 to leading order. The second has the opposite coupling sign and starts one third of a transition period later. Find the combined leading probability.|0.03|The second amplitude is the first multiplied by $-e^{2\pi i/3}$. The squared magnitude of the combined factor is $2-2\cos(2\pi/3)=3$.
+
+Adiabatic evolution and Berry phase|Chapter 2.3 · Problem sets 4–5
+If a Hamiltonian changes slowly and a level stays isolated, a state prepared there approximately follows the instantaneous eigenvector. Compare $\hbar|\langle m|\dot H|n\rangle|$ to the squared energy gap. Narrow avoided crossings demand slower motion.
+\phi_n=-\frac1\hbar\int E_n\,dt+\gamma_n,\qquad \gamma_n=i\oint\langle n|\nabla_R n\rangle\cdot dR
+For a closed path with a single-valued gauge the second term is geometric, defined modulo $2\pi$. A spin half aligned with a direction tracing an oriented solid angle $\Omega$ acquires $-\Omega/2$. Reversing the loop reverses this part while time spent still contributes dynamical phase.
+Circle a cone|At fixed polar angle $\theta$, a positive circuit encloses $2\pi(1-\cos\theta)$. At $\theta=\pi/3$ the aligned spin picks up $-\pi/2$ from geometry alone.
+A positively oriented latitude has $\cos\theta=-1/4$. Find the aligned spin geometric phase divided by $\pi$ using the north cap.|-1.25|Use $-(1-\cos\theta)$.
+A gap shrinks by three at fixed path derivative matrix element. By what factor must duration grow to preserve the same adiabatic parameter?|9|The driving rate must decrease as the gap squared.
+A level follows $E(t)=2+t$ from 0 to 4 with $\hbar=2$. Find its unwrapped dynamical phase.|-8|Negate the integrated energy 16 and divide by two.
+Which contribution changes sign under traversal reversal at the same speed profile?~Geometric phase modulo $2\pi$~Dynamical phase~Instantaneous eigenenergy|0|Only the path integral carries orientation.
+For $H=a t\sigma_z+b\sigma_x$ with $a=2,b=4,\hbar=1$, evaluate the adiabatic ratio at zero.|0.03125|The gap is 8 and the off-diagonal derivative in the x basis is 2.
+A spin half aligned with a field moves adiabatically around the positive spherical triangle joining the positive x, y and z axes by great circles. Find the geometric phase divided by $\pi$ using the smaller enclosed region.|-0.25|Eight equal octants cover $4\pi$. The triangle subtends $\pi/2$, and the aligned spin acquires negative half that angle.
+
+Born approximation and partial waves|Chapter 2.4 · Problem sets 5–6
+Far from a localized scatterer the outgoing spherical wave has amplitude $f(\theta)e^{ikr}/r$. The differential cross section is $|f|^2$. Replacing the exact incoming state in the scattering integral by a plane wave gives the first Born approximation.
+f_B=-\frac{m}{2\pi\hbar^2}\int e^{-i\mathbf q\cdot\mathbf r}V(r)\,d^3r,\quad q=2k\sin(\theta/2)
+For a central potential the angular integral gives $4\pi\sin(qr)/(qr)$. Alternatively resolve by angular momentum. Each elastic channel has phase shift $\delta_\ell$ and contributes $4\pi(2\ell+1)\sin^2\delta_\ell/k^2$ to the total cross section. At low energy the s wave usually dominates.
+Screen the interaction|For $V=ge^{-\mu r}/r$, the radial sine integral is $q/(\mu^2+q^2)$. Thus $f_B=-2mg/[\hbar^2(\mu^2+q^2)]$. Screening keeps forward scattering finite.
+For a Yukawa potential with $\mu=k$, find the backward to forward differential cross section ratio.|0.04|At the back $q=2k$. Square the amplitude ratio $1/5$.
+Only $\delta_0=\pi/2$ and $\delta_1=\pi/6$ contribute. Find $\sigma k^2/(4\pi)$.|1.75|Sum $1+3/4$.
+At $k=2$ find the maximal d-wave cross section divided by $\pi$.|5|Set the sine squared to one at $\ell=2$.
+Which change leaves the first Born differential cross section unchanged?~Reverse the sign of a real potential~Double the potential~Halve its range at fixed strength in general|0|The amplitude changes sign before squaring.
+A low-energy s wave has $\delta_0\approx-3k$. Find the limiting $\sigma/\pi$.|36|The sine squared behaves as $9k^2$.
+For $f_B=C/(q^2+\mu^2)$ with $k=\mu$, find the total cross section divided by $4\pi |f_B(0)|^2$.|0.2|Set $u=\cos\theta$. The ratio becomes $\frac12\int_{-1}^1(3-2u)^{-2}du$. Evaluating the endpoints gives $(1-1/5)/4$.
+
+#Quantum information and many-body physics
+Density matrices and decoherence|Chapter 3 · Problem set 7
+A statistical ensemble gives $\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|$. Its trace is one and its eigenvalues are nonnegative. Predictions depend on the operator, so different ensembles can be indistinguishable. For a pure joint state with amplitude matrix $C$, trace out the second subsystem by summing over its basis.
+\rho_A=CC^\dagger,\quad \langle M\rangle=\operatorname{tr}(\rho M),\quad \mathcal P=\operatorname{tr}\rho^2
+Purity is one for a pure state and $1/d$ for the maximally mixed state in dimension $d$. When different alternatives correlate with environment states, off-diagonal entries pick up their overlap. Orthogonal records eliminate local interference even if global evolution is unitary.
+Average a phase error|For $(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$ with centered Gaussian phase variance $s^2$, averaging multiplies coherence by $e^{-s^2/2}$. The purity becomes $(1+e^{-s^2})/2$.
+Find the reduced purity for $\sqrt{0.8}|00\rangle+\sqrt{0.2}|11\rangle$.|0.68|Square and sum the reduced eigenvalues.
+A qubit has diagonal entries 0.2 and 0.8. Find the maximum magnitude of an off-diagonal entry.|0.4|Positivity requires a nonnegative determinant.
+For the Gaussian phase example set $s^2=\ln4$. Find the probability of measuring $+x$.|0.75|The mean cosine is one half. Average the overlap probability.
+Which equal mixture is distinguishable from the maximally mixed qubit?~$|0\rangle,|+\rangle$~$|0\rangle,|1\rangle$~$|+\rangle,|-\rangle$|0|Here plus and minus denote x eigenstates. The first pair is nonorthogonal and leaves a net polarization.
+Three equally likely pure qubits have equatorial directions 120 degrees apart. Find the purity of the mixture.|0.5|The three Bloch vectors cancel, giving $I/2$.
+An equal Bell pair undergoes an independent phase flip on each qubit with probability 0.2. Find the final two-qubit purity.|0.5648|Zero or two flips preserve the initial Bell state with probability $0.64+0.04$. One flip gives the orthogonal phase partner with probability 0.32. Square and add both weights.
+
+Identical particles and Fermi gases|Chapter 4 · Problem set 8
+Swapping identical particles preserves a bosonic state and negates a fermionic one. Antisymmetrizing two copies of the same one-particle state gives zero. For electrons the spin singlet is antisymmetric, allowing a symmetric spatial state. Triplet spin requires antisymmetric space.
+\psi_\pm=\frac{a(1)b(2)\pm b(1)a(2)}{\sqrt2},\qquad k_F=(3\pi^2 n)^{1/3}
+The pair formula uses distinct orthonormal orbitals. For a cold free spin-half gas in three dimensions, fill the lowest plane waves twice per momentum. Counting the sphere of occupied modes gives the Fermi wavenumber at density $n$ and $E_F=\hbar^2 k_F^2/(2m)$.
+Compute mean energy|The number of modes in a shell scales as $k^2dk$. Weight the kinetic energy by that count and integrate to $k_F$. The ratio of the fourth and second power integrals gives $3E_F/5$.
+How many states can three identical spinless fermions form in six distinct orbitals?|20|Choose three distinct orbitals without ordering.
+For three identical spinless bosons and six orbitals find the dimension.|56|Allow repetitions and count $\binom83$ occupation patterns.
+Compress a fixed 3D gas to one eighth its volume at zero temperature. Find the Fermi energy ratio.|4|Density rises eightfold and energy scales as $n^{2/3}$.
+Two electrons share a spatial orbital. Which spin is possible?~Singlet only~Triplet only~Both|0|The symmetric spatial wave requires antisymmetric spin.
+At zero temperature what fraction of particles have energy below $E_F/4$ in a 3D free gas?|0.125|The momentum radius halves and the counted volume drops by eight.
+Ten noninteracting spin-half fermions occupy a 3D isotropic oscillator at zero temperature. Find the total ground energy in units $\hbar\omega$.|25|Fill two particles at $3/2$, six at $5/2$ and the last two at $7/2$. The respective shell degeneracies including spin are 2, 6 and 12.
+
+Quantum circuits and search|Chapter 5
+A reversible circuit acts unitarily on amplitudes. The Hadamard sends $|0\rangle$ to an equal positive superposition and $|1\rangle$ to an equal difference. Controlled NOT flips a target only when its control is one. A phase oracle negates marked amplitudes without changing their probabilities yet.
+D=2|s\rangle\langle s|-I,\qquad P_r=\sin^2((2r+1)\theta),\quad \sin^2\theta=M/N
+Here $|s\rangle$ is uniform over $N$ entries and $M$ are marked. Each Grover iteration applies the oracle then $D$, reflecting amplitudes around their mean. Two reflections rotate by $2\theta$ in the marked and unmarked plane. Stop near the first peak because further steps can undo the gain.
+One marked item in four|After the oracle the amplitudes are $-1/2,1/2,1/2,1/2$. Their mean is $1/4$. Reflection sends the marked entry to 1 and the others to zero, giving certainty with one query.
+One of eight items is marked. Find the success probability after one Grover iteration.|0.78125|Use $\sin3\theta=(3-4/8)/\sqrt8$, then square.
+One quarter are marked. Find the success probability after two iterations.|0.25|Here $\theta=\pi/6$. Square $\sin(5\pi/6)$.
+Starting at $|00\rangle$, apply H on the first qubit, CNOT from first to second, then H on the first. Find the probability of $11$.|0.25|The Bell state becomes four terms with magnitudes one half.
+Which operation is impossible as a unitary for arbitrary unknown pure inputs?~Copy to a blank qubit while keeping the original~Swap two qubits~Reverse a CNOT by a second CNOT|0|Copying would square inner products, contradicting their preservation for nonorthogonal inputs.
+For 1024 items and one marked entry, find the integer iteration count nearest the first peak.|25|Round $\pi/(4\arcsin(1/32))-1/2$.
+A register holds the uniform state on 16 entries with one marked item. After two full Grover iterations, find the marked probability to four decimals.|0.9084|Using $\sin\theta=1/4$, the amplitude is $\sin5\theta=5/4-20/64+16/1024=61/64$. Square it.
+
+Periodic potentials and magnetic fields|Supplementary notes · Problem sets 9–10
+Translation by a lattice period $a$ commutes with the periodic Hamiltonian. Its eigenvalue is a phase, giving $\psi_k(x+a)=e^{ika}\psi_k(x)$. A one-cell transfer matrix of determinant one therefore has trace $2\cos(ka)$. Magnitude above two signals a gap.
+H=\frac{(\mathbf p-q\mathbf A)^2}{2m}+q\varphi,\quad [\pi_x,\pi_y]=i\hbar q B_z
+In a magnetic field the mechanical momentum $\boldsymbol\pi=\mathbf p-q\mathbf A$ governs motion. Its noncommuting components produce oscillator levels spaced by $\hbar |qB|/m$ in a uniform field. A gauge change $\mathbf A\to\mathbf A+\nabla\chi$ requires the phase factor $e^{iq\chi/\hbar}$ on the state.
+Enclose flux|Relative phase along two paths around flux $\Phi$ is $q\Phi/\hbar$ modulo $2\pi$. Increasing flux by $h/|q|$ restores the interference pattern even if the field vanishes along both paths.
+A real unit-determinant cell matrix has trace 3. Find the larger eigenvalue to four decimals.|2.6180|Solve $\lambda^2-3\lambda+1=0$.
+For cell trace $-1$ find $ka/\pi$ in the first positive half-zone $[0,1]$ for this ratio.|2/3|Solve $\cos(ka)=-1/2$.
+Ignoring spin, a 2D particle has $|q|=2,B=3,m=4,\hbar=1$. Find the Landau energy at $n=2$.|3.75|Multiply the cyclotron frequency $6/4$ by $2+1/2$.
+Which quantity is invariant under a time-independent gauge transformation?~Mean mechanical momentum~Canonical momentum in general~Local phase of the wavefunction|0|The derivative of the added phase cancels the change of vector potential.
+A ring encloses flux $3h/(8q)$. Find the phase difference divided by $\pi$ for two positive windings relative to zero.|1.5|Each winding adds $2\pi(3/8)$.
+A charged particle on a ring has energies $E_n=E_*(n-\Phi/\Phi_0)^2$ for integer $n$. Three noninteracting spinless fermions fill the lowest levels at $\Phi/\Phi_0=0.4$. Find the total energy in units $E_*$.|2.48|The three closest integers are $0,1,-1$. Add $0.16+0.36+1.96$. At half a flux quantum the next integer would tie the highest occupied level.

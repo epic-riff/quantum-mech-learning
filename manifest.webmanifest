@@ -1,0 +1,14 @@
+{
+ "name":"Eigen – Linear Algebra & Quantum Mechanics",
+ "short_name":"Eigen",
+ "id":"./",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "theme_color":"#6936e8",
+ "background_color":"#f8f8fc",
+ "icons":[
+  {"src":"icon192.png","type":"image/png","sizes":"192x192"},
+  {"src":"icon512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+ ]
+}
