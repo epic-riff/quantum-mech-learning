@@ -5,7 +5,7 @@ const {parse,rich,tex,number,guides,files}=vm.runInNewContext([
  read('app.js').split('const state=')[0],
  read('app.js').slice(read('app.js').indexOf('function number('),read('app.js').indexOf("document.addEventListener('submit'")),
  read('units.js'),read('sw.js').split('self.addEventListener')[0],
- '({parse,rich,tex,number,guides,files})'
+ ';({parse,rich,tex,number,guides,files})'
 ].join('\n'),context)
 for(const f of files)assert(fs.existsSync(f),f)
 for(const icon of JSON.parse(read('manifest.webmanifest')).icons)assert(files.includes(icon.src))
